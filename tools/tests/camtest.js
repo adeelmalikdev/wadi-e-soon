@@ -1,0 +1,11 @@
+const l=g.L2W,P=g.P,R=[],ray=new g.T.Raycaster(),ms=[g.campus.shell];let n=0,hid=0,clip=0,through=0,nmin=9;window.__nr=1;
+const V3=g.T.Vector3,loc=q=>{const A=69.8*Math.PI/180,x=q.x-26703.44,z=q.z-16530.97;return[x*Math.cos(A)+z*Math.sin(A),x*Math.sin(A)-z*Math.cos(A),q.y-803.6]},W=q=>loc(q).map(v=>v.toFixed(2)).join('/'),pil=q=>{const[u,v]=loc(q),c=u>-2.5&&u<-2&&v<-2||v>-2.5&&v<-2&&u<-2;return c},check=(tag)=>{const c=g.cam;c.updateMatrixWorld();n++;nmin=Math.min(nmin,c.near);if(!P.m.visible)hid++;let bad='';
+ for(const x of[-1,0,1])for(const y of[-1,0,1]){const q=new V3(x,y,-1).unproject(c),d=q.sub(c.position),L=d.length();ray.set(c.position,d.normalize());ray.far=L;ray.near=0;{const H=ray.intersectObjects(ms,false)[0];if(H){bad='clip '+W(H.point);break}}}
+ const h=new V3(P.x,P.y+1.5,P.z),d=c.position.clone().sub(h),L=d.length();ray.set(h,d.normalize());ray.far=L;if(L>.05){const H=ray.intersectObjects(ms,false).filter(H=>!pil(H.point))[0];if(H)bad+=' between '+W(H.point)}
+ if(bad){bad.includes('clip')?clip++:0;bad.includes('between')?through++:0;if(R.length<10)R.push([tag,bad,'at '+W(P),'cam '+W(c.position),g.look.yaw.toFixed(2),L.toFixed(2),c.near.toFixed(3)].join(' '))}};
+const RT={gr:[[0,-50,.55],[0,-3],[1.4,-1],[-35,1.9]],gu:[[0,-50,4],[2,-48],[2,-5],[1.9,.5],[2,2],[-34,2],[-34,-1.5],[-2,-1.5]],wall:[[2.05,-52,.55],[2.05,-2],[1.5,2.05],[-36,2.05]],yard:[[-3,-50,.03],[-3,-5],[-30,-6],[-41,-4],[-41,8]],bound:[[-45,-88],[-33,-60],[-29,-26],[-54,-20],[-54,28]],wash:[[1.4,1.4,.55],[5.3,1.5],[5.4,3.6],[5.4,8.6],[5.5,5.35],[6.8,5.4]]};
+for(const k of(window.RK||Object.keys(RT)))for(const mode of[0,1,2]){const r=RT[k].map(a=>a.slice()),s=r.shift(),w=l(s[0],s[1]);g.place(w[0],w[1],s[2]!==undefined?803.6+s[2]:undefined);for(let i=0;i<5;i++)g.frame(1/30);let f=0;
+ for(const p of r){const t=l(p[0],p[1]);for(let i=0;i<400;i++){const dx=t[0]-P.x,dz=t[1]-P.z;if(Math.hypot(dx,dz)<.35)break;const a=Math.atan2(dx,dz),off=mode===0?Math.sin(f*.11)*1.5:mode===1?Math.sin(f*.05)*3.14:0;f++;g.look.yaw=a+off;g.look.pitch=mode===1?Math.sin(f*.07)*.9:.15;g.look.idle=0;
+   // keys: run toward the target whatever way the camera looks
+   g.K.ShiftLeft=1;g.K.jx=Math.sin(off);g.K.jy=Math.cos(off);g.frame(1/30);if(f%3===0)check(k+mode)}}g.K.jx=g.K.jy=g.K.ShiftLeft=0}
+return{n,clip,through,hid,nmin,R}

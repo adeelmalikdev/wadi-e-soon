@@ -1,0 +1,11 @@
+{
+  "name": "wadi-e-soon",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A free-roam browser game set in the Soon valley, Punjab, with the college campus at Naushera built in detail",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "bash tools/tests/all.sh"
+  },
+  "devDependencies": { "playwright": "^1.40.0" }
+}

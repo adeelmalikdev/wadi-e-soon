@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Wadi-e-Soon: open world valley</title>
+<meta name="claude:search" content="An original open world 3D game set in the real Soon Valley (Soon Sakesar), Khushab, Punjab, Pakistan. Walk, drive, ride, row and paraglide across the true map: Uchhali, Khabeki and Jahlar lakes, Sakesar mountain, Amb Temples, Naushehra and over seventy villages. Walk freely round a detailed college campus, take photos and explore.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#a8231c;--deep:#7a1f1a;--gold:#f2b81f;--cream:#fff3d6;--teal:#0f7f86;--ink:#331611}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#d9b98c;color:var(--cream);font:500 17px/1.35 "Baloo 2",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+button{font:700 17px "Baloo 2",sans-serif;color:var(--cream);background:var(--red);border:0;border-radius:10px;padding:9px 20px;min-height:44px;cursor:pointer}button:hover{background:#c22e25}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.alt{background:var(--teal)}button.alt:hover{background:#14969e}
+.ur{font-family:"Noto Nastaliq Urdu",serif;font-weight:700;line-height:2.1;display:block}
+.hud{position:fixed;pointer-events:none;text-shadow:0 1px 3px #0009}
+#mini{left:18px;bottom:18px;width:132px;height:132px;border-radius:50%;border:2px solid #fff9;box-shadow:0 2px 10px #0006;opacity:.88;overflow:hidden;pointer-events:auto;cursor:pointer;padding:0;background:#cbb68c}#mini canvas{width:100%;height:100%;display:block}
+#stat{right:20px;top:14px;text-align:right}#clock{font-size:14px;opacity:.8}
+#job{left:20px;top:14px;max-width:min(340px,58vw)}#job b{font-size:15px;font-weight:700}#job p{margin:2px 0}#job i{font-style:normal;font-weight:700}
+#speed{right:22px;bottom:18px;text-align:right;font-weight:800;font-size:46px;line-height:1}#speed small{font-size:16px;font-weight:500}
+#prompt{left:50%;bottom:22%;transform:translateX(-50%);background:#331611d9;padding:7px 18px;border-radius:10px;text-shadow:none;white-space:nowrap}#prompt kbd,#keys kbd{font:700 15px "Baloo 2",sans-serif;background:var(--cream);color:var(--ink);border-radius:5px;padding:1px 8px;margin-right:4px}
+#toast{left:50%;top:9%;transform:translate(-50%,-14px);text-align:center;opacity:0;transition:.5s;width:min(560px,86vw)}#toast.on{opacity:1;transform:translate(-50%,0)}#toast b{font-size:33px;font-weight:800;line-height:1.1}#toast .ur{font-size:27px;color:var(--gold)}#toast p{margin:5px 0 0}
+#hint{left:50%;top:18px;transform:translateX(-50%);background:#331611e6;padding:10px 16px;border-radius:12px;text-shadow:none;text-align:center;width:max-content;max-width:min(460px,88vw);pointer-events:auto;z-index:6}#hint p{margin:0 0 8px;font-size:16px;line-height:1.35}#hint button{font-size:15px;padding:5px 14px;margin:0 4px}#hint kbd{font:700 13px "Baloo 2",sans-serif;background:var(--cream);color:var(--ink);border-radius:4px;padding:0 6px;margin-right:6px}
+#notes{left:20px;bottom:164px}#notes div{margin-top:4px;font-weight:700}
+#talk{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));background:var(--cream);color:var(--ink);border-radius:14px;border:5px solid var(--red);box-shadow:0 0 0 3px var(--gold),0 8px 30px #0007;padding:14px 20px 16px;z-index:5}#talk b{color:var(--red);font-size:21px}#talk p{margin:2px 0 12px;font-size:18px}#talk button{margin-right:8px}
+#photo{position:fixed;inset:0;pointer-events:none;border:3px solid #fff9;margin:7vmin;box-shadow:0 0 0 100vmax #0005}#photo::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:2px solid #fff;border-radius:50%}#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+#map{position:fixed;inset:0;background:#b99f72;z-index:6}#map canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#mapinfo{position:absolute;left:16px;bottom:16px;width:min(350px,calc(100vw - 32px));background:var(--cream);color:var(--ink);border-radius:12px;padding:12px 18px;border:4px solid var(--red)}#mapinfo b{font-size:22px;color:var(--red)}#mapinfo p{margin:2px 0 8px}#mapinfo .ur{font-size:20px;float:right}
+.x{position:absolute;right:16px;top:16px;z-index:2}
+#menu{position:fixed;inset:0;z-index:7;background:linear-gradient(90deg,#4d120ef2 0,#4d120ec4 34%,#4d120e00 68%);display:flex;align-items:center;padding:4vh max(5vw,20px);overflow:auto}#menu>div{max-width:470px;margin:auto 0}
+#menu .ur{font-size:clamp(46px,8vw,78px);color:var(--gold);line-height:1.75;text-align:left}#menu h1{font-size:clamp(38px,5.6vw,52px);font-weight:800;line-height:1;margin:0 0 10px}#menu p{margin:0 0 16px;font-size:18px}
+#bar{height:14px;background:#0005;border-radius:7px;overflow:hidden;margin:6px 0}#bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.row button{flex:0 1 auto}
+#keys{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:16px;margin:16px 0 0}#keys span:nth-child(odd){white-space:nowrap}
+#opts{display:grid;gap:10px;margin-top:12px}#opts label{display:flex;justify-content:space-between;align-items:center;gap:16px}select,input[type=range]{font:500 16px "Baloo 2",sans-serif;min-height:40px;border-radius:8px;border:0;padding:0 8px;accent-color:var(--gold);width:190px;background:var(--cream);color:var(--ink)}
+#credit{font-size:13px;opacity:.85;margin-top:16px}
+#touch{position:fixed;inset:0;pointer-events:none;z-index:3}#stick{position:absolute;left:12px;bottom:20px;width:132px;height:132px;border-radius:50%;background:#0003;border:3px solid #fff7;pointer-events:auto}#stick i{position:absolute;left:39px;top:39px;width:48px;height:48px;border-radius:50%;background:var(--cream)}
+#btns{position:absolute;right:16px;bottom:20px;display:grid;grid-template-columns:repeat(4,54px);gap:9px;pointer-events:auto}#btns button{width:54px;height:54px;padding:0;border-radius:50%;font-size:14px;background:#a8231cd0}
+body.touch #mini{left:auto;right:14px;top:70px;bottom:auto;width:104px;height:104px}body.touch #speed{right:auto;left:50%;bottom:16px;transform:translateX(-50%);font-size:34px}body.touch #notes{bottom:180px}body.touch #prompt{bottom:30%}
+@media(max-width:620px){#menu{background:#4d120ed0}#toast b{font-size:25px}#keys{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="Game view"></canvas>
+<div id="game" hidden>
+<div class="hud" id="job" hidden><b></b><p></p><i></i></div><div class="hud" id="stat"><div id="clock"></div></div>
+<div class="hud" id="notes" aria-live="polite"></div><div class="hud" id="speed" hidden><span></span> <small>km/h</small></div><div class="hud" id="prompt" hidden></div><div class="hud" id="hint" role="status" hidden><p></p><button id="hintY"></button><button id="hintN" class="alt"></button></div><div class="hud" id="toast" aria-live="polite"></div>
+<button class="hud" id="mini" aria-label="Open the map"><canvas></canvas></button>
+<div id="photo" hidden></div><div id="flash"></div>
+<div id="touch" hidden><div id="stick"><i></i></div><div id="btns"><button data-k="KeyE">Use</button><button data-k="Space">Jump</button><button data-k="ShiftLeft">Run</button><button data-k="KeyT">Car</button><button data-k="KeyC">Photo</button><button data-k="KeyG">Glide</button><button data-k="Escape">Menu</button></div></div>
+<div id="talk" hidden role="dialog"><b></b><p></p><button id="yes"></button><button id="no" class="alt"></button></div></div>
+<div id="map" hidden><canvas></canvas><button class="x" id="mapx">Close map</button><div id="mapinfo"></div></div>
+<div id="menu"><div><span class="ur" lang="ur" dir="rtl">وادیِ سون</span><h1>Wadi-e-Soon</h1><p>Walk round Fauji Foundation College, Naushera, in the real Soon Valley.</p>
+<div id="load"><span id="loadt">Opening the valley</span><div id="bar"><i></i></div></div>
+<div class="row" id="acts" hidden><button id="play">Play</button><button id="fresh" class="alt" hidden>Back to the gate</button><button id="how" class="alt">Controls and settings</button></div>
+<div id="more" hidden><div id="keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Walk, drive, row, steer the wing</span><span><kbd>Mouse</kbd></span><span>Look around and steer, also while running</span><span><kbd>Shift</kbd><kbd>Z</kbd><kbd>Space</kbd></span><span>Run, stroll, jump / handbrake</span><span><kbd>E</kbd></span><span>Open the gate or a door, talk, get in or out</span><span><kbd>C</kbd></span><span>Camera, then click to shoot</span><span><kbd>G</kbd></span><span>Open the glider while falling</span><span><kbd>M</kbd></span><span>Map</span><span><kbd>H</kbd><kbd>R</kbd><kbd>T</kbd></span><span>Horn, radio, call your car or put it back on the road</span></div>
+<div id="opts"><label>Graphics <select id="q"><option value="0">Low</option><option value="1">Medium</option><option value="2">High</option><option value="3">Ultra</option></select></label><label>Look speed <input id="sens" type="range" min=".3" max="2.5" step=".1" value="1"></label><label>Sound <select id="snd"><option value="1">On</option><option value="0">Off</option></select></label><label>Weather <select id="wx"><option value="auto">Changes by itself</option><option value="clear">Clear</option><option value="rain">Rain</option></select></label></div></div>
+<div id="credit">An original game. Map data © OpenStreetMap contributors and Overture Maps Foundation, building outlines by Google and Microsoft (ODbL, CC BY 4.0). Contains modified Copernicus Sentinel data and © ESA WorldCover 2021. Terrain tiles by Mapzen. People built on the Microsoft Rocketbox avatars, © 2020 Microsoft, MIT licence (<a href="licences.txt" target="_blank" rel="noopener">full text</a>), with new clothing and colours; their walking, sitting and talking come from the same library. The jumps use data obtained from mocap.cs.cmu.edu, a database created with funding from NSF EIA-0196217. Ground, brick and stone photographs from Poly Haven (CC0). Rendering by three.js (MIT). All vehicles are original designs with made-up names. Characters and most building details outside the college are made up.</div></div></div>
+<script type="module" src="js/main.js"></script></body></html>

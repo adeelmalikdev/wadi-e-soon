@@ -1,0 +1,10 @@
+node_modules/
+shots/
+src/
+__pycache__/
+*.pyc
+tools/vehicles/*.json
+.DS_Store
+# never commit the photo the face was made from
+*photo*.png
+*photo*.jpg

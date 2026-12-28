@@ -1,0 +1,9 @@
+const ROOT=require('path').join(__dirname,'../../');require('fs').mkdirSync(ROOT+'shots',{recursive:true});
+// node dumpgeo.js OUT : the campus's fixed geometry (building shell, details) and door leaves, for the light bake
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const D=ROOT+'game',MT={'.html':'text/html','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.json':'application/json'};
+const s=http.createServer((q,r)=>{const f=D+(q.url==='/'?'/index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MT[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,async()=>{
+ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:320,height:200}});await p.route(/fonts\.g/,r=>r.abort());await p.addInitScript(()=>localStorage.setItem('wadi-e-soon-1-opt','{"q":0}'));
+ await p.goto('http://localhost:'+s.address().port+'/');await p.waitForFunction(()=>!document.querySelector('#acts').hidden,null,{timeout:90000});
+ const o=await p.evaluate(()=>{const c=__g.campus,out=[];const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};for(const m of[c.shell,c.det[0]])out.push({p:b64(m.geometry.attributes.position.array),i:b64(new Uint32Array(m.geometry.index.array)),c:b64(m.geometry.attributes.color.array),f:b64(m.geometry.attributes.fac.array)});return{m:out,doors:c.rooms.doors.map(d=>[d.ax,d.s,d.R.t0,d.y])}});
+ fs.writeFileSync(process.argv[2],JSON.stringify(o));console.log(o.m.map(m=>m.i.length*3/4/12|0));await b.close();s.close()});

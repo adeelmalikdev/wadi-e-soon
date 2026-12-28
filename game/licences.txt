@@ -1,0 +1,71 @@
+Licences for material used in Wadi-e-Soon
+
+1. Microsoft Rocketbox Avatar Library (people: meshes, skeletons, motion and textures, modified)
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. three.js
+
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+3. Poly Haven surface photographs and plant models
+
+Ground, brick and stone, and on the college buildings: white stucco 02, painted plaster wall, concrete floor worn 001, concrete floor 02, teak veneer, scuffed cement.
+
+College plants, made lighter from: tree small 02, island tree 02, searsia lucida, periwinkle plant, grass medium 01.
+
+CC0 1.0 Universal, public domain dedication: https://creativecommons.org/publicdomain/zero/1.0/
+
+4. Map data
+
+OpenStreetMap contributors and Overture Maps Foundation (ODbL, CC BY 4.0), building outlines by Google and Microsoft; ESA WorldCover 2021 (CC BY 4.0); modified Copernicus Sentinel data; Mapzen terrain tiles.
+
+5. Jump motion capture
+
+Carnegie Mellon University Graphics Lab Motion Capture Database, trials 16_01 and 127_27, converted to our skeleton.
+"This data is free for use in research and commercial projects worldwide."
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+6. Made for this game
+
+The college buildings, the car and the motorbikes, the uniform, tie and hair, the furniture and other props, the sounds and all program code were made for this game. The vehicles are our own designs: no maker's badges, and the number plates are invented. The main character's face is made from the project owner's own photo, with permission; please do not reuse it elsewhere. The college emblem is a redrawing and belongs to the college.

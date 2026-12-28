@@ -1,0 +1,14 @@
+const ROOT=require('path').join(__dirname,'../../');require('fs').mkdirSync(ROOT+'shots',{recursive:true});
+const {chromium,devices}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const D=ROOT+'game',MT={'.html':'text/html','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.json':'application/json'};
+const s=http.createServer((q,r)=>{const f=D+(q.url==='/'?'/index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MT[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,async()=>{
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const c=await b.newContext({...devices['Pixel 7 landscape'],deviceScaleFactor:1});const p=await c.newPage();p.on('pageerror',e=>console.log('PAGEERR',e.message.slice(0,300)));p.on('console',m=>{if(m.type()==='error'&&!/ERR_|fonts/.test(m.text()))console.log(m.text().slice(0,400))});await p.route(/fonts\.g/,r=>r.abort());
+await p.addInitScript(()=>{if(!localStorage.getItem('wadi-e-soon-1-opt'))localStorage.setItem('wadi-e-soon-1-opt',JSON.stringify({q:0,snd:0,wx:'clear'}))});
+const load=async()=>{await p.goto('http://localhost:'+s.address().port+'/');await p.waitForFunction(()=>!document.querySelector('#acts').hidden,null,{timeout:60000})};await load();
+await p.tap('#play');await p.waitForTimeout(1500);
+console.log(await p.evaluate(()=>{const g=__g,n=g.town('Naushehra').road;g.sky.t=12;const x=n.x+n.dx*20,z=n.z+n.dz*20;g.place(x,z);g.look.yaw=Math.atan2(n.dx,n.dz);Object.assign(g.car,{x:x+Math.sin(g.look.yaw)*3.5,z:z+Math.cos(g.look.yaw)*3.5,yaw:g.look.yaw,vx:0,vz:0});window.__nr=1;for(let i=0;i<40;i++)g.frame(.03);window.__nr=0;return [innerWidth,innerHeight,g.O.q,g.folk.count,document.querySelector('#prompt').textContent,[...document.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.id+':'+b.textContent).join('|')]}));
+await p.waitForTimeout(1200);await p.screenshot({path:ROOT+'shots/phone1.png'});
+const use=await p.evaluate(()=>[...document.querySelectorAll('button,[data-k]')].filter(b=>b.offsetParent&&/Use|E$/.test(b.textContent)).map(b=>b.outerHTML.slice(0,90)));console.log(use);
+const h=await p.$$('button');for(const x of h){const t=await x.textContent();if(/^Use/.test(t)&&await x.isVisible()){await x.tap();break}}
+console.log(await p.evaluate(()=>{const g=__g,a=g.boarding.s?.ph;window.__nr=1;let i=0;for(;i<400&&(g.boarding.s);i++)g.frame(.033);window.__nr=0;g.frame(.01);return[a,i,!!g.V]}));await p.waitForTimeout(800);await p.screenshot({path:ROOT+'shots/phone2.png'});
+await p.evaluate(()=>window.dispatchEvent(new Event('pagehide')));await load();console.log(await p.evaluate(()=>[JSON.parse(localStorage['wadi-e-soon-1']||'{}').photos,__g.S.photos,Object.keys(localStorage)]));
+await b.close();s.close();process.exit()});

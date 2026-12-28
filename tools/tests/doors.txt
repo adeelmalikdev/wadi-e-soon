@@ -1,0 +1,8 @@
+const R=g.campus.rooms,P=g.P,l=g.L2W,out=[];window.__nr=1;g.leave(true);let ok=0;
+const go=(s,t,n)=>{const w=l(...t);for(let i=0;i<n;i++){const dx=w[0]-P.x,dz=w[1]-P.z,d=Math.hypot(dx,dz);if(d<.2)return true;g.look.yaw=Math.atan2(dx,dz);g.K.KeyW=1;g.K.KeyZ=1;g.frame(1/30)}g.K.KeyW=0;return false};
+const c={x:0,y:0,z:0};
+for(const D of R.doors){const at=(t,s=D.s)=>D.ax==='u'?[s,t]:[t,s],a=at(1.5),w=l(...a);g.place(w[0],w[1],803.6+D.y);for(let i=0;i<3;i++)g.frame(1/30);const say=x=>out.push(D.ax+D.s+'@'+D.y+' '+x);
+ if(go(0,at(3.4),45))say('closed door let me through');const w2=l(...a);g.place(w2[0],w2[1],803.6+D.y);g.frame(1/30);const m=g.campus.action(P,null);if(m!=='Open the door'){say('prompt '+m);continue}g.campus.act();for(let i=0;i<25;i++)g.frame(1/30);
+ if(!go(0,at(3.35),120)){say('could not get in');continue}const h=P.y-803.6;if(Math.abs(h-D.y)>.05)say('height '+h);
+ const s=D.R.front??0;if(!go(0,at(1.5),120)){say('could not get out');continue}ok++;const m2=g.campus.action(P,null);if(m2==='Close the door')g.campus.act();else say('close? '+m2)}
+g.K.KeyW=g.K.KeyZ=0;window.__nr=0;return JSON.stringify({ok,of:R.doors.length,out,rooms:R.rooms.map(r=>(r.ax+r.y+':'+r.w.toFixed(1))).join(' '),chairs:R.rooms.reduce((s,r)=>s+r.items.chair.length,0)})
